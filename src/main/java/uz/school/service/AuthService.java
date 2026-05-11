@@ -36,6 +36,11 @@ public class AuthService {
             throw new AppException("School with INN " + request.getInn() + " already exists");
         }
 
+        if (schoolRepository.existsBySchoolNumberAndRegionIdAndDistrictId(
+                request.getSchoolNumber(), request.getRegionId(), request.getDistrictId())) {
+            throw new AppException(request.getSchoolNumber() + "-maktab bu hududda allaqachon ro'yxatdan o'tgan");
+        }
+
         if (!regionRepository.existsById(request.getRegionId())) {
             throw new AppException("Region not found");
         }

@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "schools")
+@Table(name = "schools", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"school_number", "region_id", "district_id"})
+})
 @Getter
 @Setter
 @NoArgsConstructor

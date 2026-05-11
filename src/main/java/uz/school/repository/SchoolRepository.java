@@ -10,6 +10,7 @@ public interface SchoolRepository extends JpaRepository<School, Long> {
     Optional<School> findByInn(String inn);
     Optional<School> findByPhone(String phone);
     boolean existsByInn(String inn);
+    boolean existsBySchoolNumberAndRegionIdAndDistrictId(Integer schoolNumber, Long regionId, Long districtId);
     List<School> findByDistrictId(Long districtId);
     List<School> findByRegionId(Long regionId);
 }
